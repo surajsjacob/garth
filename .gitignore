@@ -1,0 +1,9 @@
+# Never commit standards text, data or secrets
+*.pdf
+*.csv
+data/
+.env
+.env.*
+*.key
+node_modules/
+.DS_Store
