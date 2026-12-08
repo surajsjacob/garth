@@ -22,6 +22,8 @@ This repository is the case study behind the prototype: the product requirements
 | `docs/screen-ux-spec.md` | What each screen element shows and why |
 | `docs/tester-onboarding-runbook.md` | How the admin adds, removes and deletes beta testers |
 | `supabase/functions/ask/index.ts` | The `ask` edge function (v12.3): search, re-rank, answer, quote check |
+| `supabase/schema.sql` | Database structure: tables, row-level security policies, the `match_chunks` and `find_quote_chunk` functions. No data |
+| `frontend/` | The screens built in Lovable (login, main question screen, password reset) and their tests. See `frontend/README.md` |
 
 Some documents refer to files such as `claude/...`, `knowledge-base-register.md` or `garth-build-plan.md`. Those belong to the private working project and are not published here. The files above are the same documents, moved under `docs/`.
 
