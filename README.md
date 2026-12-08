@@ -29,13 +29,25 @@ Some documents refer to files such as `claude/...`, `knowledge-base-register.md`
 
 ## How it works, in short
 
-1. A question is embedded and searched across five documents (top results per code, so a long code cannot crowd out a short one).
+1. A question is embedded and searched, by meaning and by keywords, across five documents (top results per code, so a long code cannot crowd out a short one).
 2. A re-ranker (Gemini 3.1 Flash-Lite) reorders the candidates by how directly they answer the question.
 3. The answer model (Claude Sonnet 5.5, with Gemini and Groq as fallbacks, then a no-AI "clauses only" mode) writes a JSON answer using only the supplied sources.
 4. Code, not the model, checks every quote word for word against the stored text, builds each citation from stored labels, and removes anything it cannot verify.
 5. Every question is logged with a trace, token counts and cost, under a monthly budget with automatic fallback.
 
-Stack: Lovable (screens), Supabase (Postgres with pgvector, auth, edge functions), gte-small embeddings, Claude API, Gemini API, Groq.
+## Tech stack
+
+| Layer | Technology | Used for |
+|---|---|---|
+| Answer model | Claude Sonnet 5.5 (Claude API) | Writes the cited answer as structured JSON (JSON schema output, adaptive thinking) |
+| Re-ranker and fallback | Gemini 3.1 Flash-Lite (Gemini API) | Reorders retrieved clauses; first fallback if Claude fails |
+| Second fallback | Groq (free tier) | Keeps answers flowing; after it, a no-AI "clauses only" mode |
+| Embeddings | gte-small (384 dimensions), run inside Supabase | Turns questions and clauses into vectors |
+| Retrieval | Postgres with pgvector (HNSW index) and full-text search | Hybrid search: meaning plus keywords, top results per code |
+| Backend | Supabase Edge Functions (TypeScript on Deno) | The `ask` pipeline: search, re-rank, answer, quote check, budget caps, logging |
+| Database and security | Supabase Postgres, row-level security, Supabase Auth | Invite-only access, per-user history, feedback, usage and cost log |
+| Front end | Lovable, TanStack Router, React, Tailwind, shadcn/ui, Vite | Login, question screen, citation cards, feedback |
+| Tests | Vitest (front end), a fixed 8-question eval set (answers) | Parser tests; eval re-run on any prompt, model or library change |
 
 ## What is not in this repo
 
@@ -49,7 +61,7 @@ The beta was private, invite-only, educational and non-earning. This repository 
 
 ## Licence
 
-- Code (`supabase/`): MIT, see `LICENSE`.
+- Code (`supabase/`, `frontend/`): MIT, see `LICENSE`.
 - Documents (`docs/`, this README): CC BY 4.0, see `docs/LICENSE.md`.
 
 The names BIS, IRC, MoRTH and the standards' titles belong to their owners.
