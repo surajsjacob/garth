@@ -43,7 +43,7 @@ Stack: Lovable (screens), Supabase (Postgres with pgvector, auth, edge functions
 
 ## A note on permission
 
-The prototype was built on the assumption that using the codes for a private, educational, non-earning beta is acceptable. That is an assumption, not a clearance, and no written permission is on file. The safeguards are short quotes only, no standards text in public places, and a one-click takedown switch. The logs record this openly. If you hold rights in any of these documents and want something changed here, please open an issue.
+The beta was private, invite-only, educational and non-earning. This repository does not redistribute the codes: it holds no standards text, PDFs or chunk data, only the product docs, evaluation notes and code. The logs record the permission position openly. If you hold rights in any of these documents and want something changed here, please open an issue.
 
 ## Licence
 
